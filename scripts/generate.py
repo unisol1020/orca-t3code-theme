@@ -209,8 +209,9 @@ pd, pl = load_shiki("pierre-dark"), load_shiki("pierre-light")
 files = {
     "themes/dark.json": {"schemaVersion": 1, "base": "dark", "tokens": {**dark_tokens, **git(pd)}, "tokenColors": code_colors(pd)},
     "themes/light.json": {"schemaVersion": 1, "base": "light", "tokens": {**light_tokens, **git(pl), **LIGHT_GIT_FIX}, "tokenColors": code_colors(pl)},
+    # T3 draws chat text at 90% (text-foreground/90); a matching Orca chat takes the terminal foreground
     "terminal/dark.json": {"schemaVersion": 1, "mode": "dark", "terminal": {
-        "background": "#000000", "foreground": oklch(0.97, 0, 0), "cursor": "#b4cbff", "selectionBackground": "#2d3340", **XTERM_ANSI}},
+        "background": "#000000", "foreground": mix(oklch(0.97, 0, 0), 90, "#000000"), "cursor": "#b4cbff", "selectionBackground": "#2d3340", **XTERM_ANSI}},
     "terminal/light.json": {"schemaVersion": 1, "mode": "light", "terminal": {
         "background": zinc[25], "foreground": zinc[900], "cursor": "#26384e", "selectionBackground": "#d5d9e0", **XTERM_ANSI}},
 }
