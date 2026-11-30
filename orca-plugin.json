@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "t3code-theme",
   "name": "T3 Code",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "T3 Code's stock look for Orca: pure-black dark and zinc light app themes, Pierre code colors, and matching terminal palettes.",
   "engines": {
     "orca": ">=1.4.246"

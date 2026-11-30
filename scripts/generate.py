@@ -103,7 +103,7 @@ dark_tokens = {
     "--background": "#000000",
     "--foreground": oklch(0.97, 0, 0),
     "--editor-surface": "#0a0a0a",
-    "--card": "#111111",
+    "--card": "#000000",
     "--card-foreground": oklch(0.97, 0, 0),
     "--popover": "#111111",
     "--popover-foreground": oklch(0.97, 0, 0),
