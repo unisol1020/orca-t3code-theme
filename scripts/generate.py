@@ -78,30 +78,6 @@ def code_colors(theme):
     return [r for i, r in enumerate(rules) if i in picked]
 
 
-def resolve(theme, scope):
-    best = (-1, None)
-    for r in theme["tokenColors"]:
-        sc, fg = r.get("scope"), r.get("settings", {}).get("foreground")
-        if not sc or not fg:
-            continue
-        for sel in (sc if isinstance(sc, list) else sc.split(",")):
-            sel = sel.strip()
-            if " " not in sel and (scope == sel or scope.startswith(sel + ".")) and len(sel) >= best[0]:
-                best = (len(sel), color(fg))
-    return best[1]
-
-
-# Orca colors TS/JS with Monaco's basic tokenizer: every identifier reads `variable`, so Pierre's
-# orange variables flood the file. These later rules win ties and suit those ~8 token kinds.
-def monaco_overrides(theme, identifier, operator, punctuation):
-    return [{"scope": scope, "settings": {"foreground": fg}} for scope, fg in {
-        "variable": identifier,
-        "keyword.operator": operator,
-        "punctuation": punctuation,
-        "support.type.property-name": resolve(theme, "support.type.property-name.json"),
-    }.items()]
-
-
 def git(theme):
     c = theme["colors"]
     g = lambda k: color(c[f"gitDecoration.{k}ResourceForeground"])
@@ -231,8 +207,8 @@ LIGHT_GIT_FIX = {"--git-decoration-modified": "#2563eb", "--git-decoration-renam
 
 pd, pl = load_shiki("pierre-dark"), load_shiki("pierre-light")
 files = {
-    "themes/dark.json": {"schemaVersion": 1, "base": "dark", "tokens": {**dark_tokens, **git(pd)}, "tokenColors": code_colors(pd) + monaco_overrides(pd, "#e5e5e5", "#a3a3a3", "#8a8a8a")},
-    "themes/light.json": {"schemaVersion": 1, "base": "light", "tokens": {**light_tokens, **git(pl), **LIGHT_GIT_FIX}, "tokenColors": code_colors(pl) + monaco_overrides(pl, "#27272a", "#52525c", "#71717b")},
+    "themes/dark.json": {"schemaVersion": 1, "base": "dark", "tokens": {**dark_tokens, **git(pd)}, "tokenColors": code_colors(pd)},
+    "themes/light.json": {"schemaVersion": 1, "base": "light", "tokens": {**light_tokens, **git(pl), **LIGHT_GIT_FIX}, "tokenColors": code_colors(pl)},
     # T3 draws chat text at 90% (text-foreground/90); a matching Orca chat takes the terminal foreground
     "terminal/dark.json": {"schemaVersion": 1, "mode": "dark", "terminal": {
         "background": "#000000", "foreground": mix(oklch(0.97, 0, 0), 90, "#000000"), "cursor": "#b4cbff", "selectionBackground": "#2d3340", **XTERM_ANSI}},
