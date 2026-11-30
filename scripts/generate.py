@@ -44,6 +44,11 @@ def oklch(L, C, H):
     ))
 
 
+def mix(top, pct, base):
+    t, b = (int(top[i:i + 2], 16) for i in (1, 3, 5)), (int(base[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x * pct / 100 + y * (100 - pct) / 100):02x}" for x, y in zip(t, b))
+
+
 def color(v):
     return p3(v) if "display-p3" in v else v[:7]
 
@@ -127,8 +132,8 @@ dark_tokens = {
     "--worktree-sidebar-active-border": "#ffffff14",
     "--host-badge": "#191a1d",
     "--tab-bar": "#000000",
-    "--tab-active": "#111111",
-    "--tab-active-foreground": oklch(0.97, 0, 0),
+    "--tab-active": mix(oklch(0.571, 0.21, 264), 22, "#000000"),
+    "--tab-active-foreground": "#ffffff",
     "--tab-inactive": "#000000",
     "--tab-inactive-foreground": oklch(0.708, 0, 0),
     "--tab-active-indicator": oklch(0.707, 0.165, 254.624),
@@ -175,7 +180,7 @@ light_tokens = {
     "--worktree-sidebar-active-border": zinc[200],
     "--host-badge": zinc[100],
     "--tab-bar": zinc[25],
-    "--tab-active": "#ffffff",
+    "--tab-active": mix(oklch(0.488, 0.217, 264), 9, "#ffffff"),
     "--tab-active-foreground": zinc[900],
     "--tab-inactive": zinc[25],
     "--tab-inactive-foreground": zinc[500],
