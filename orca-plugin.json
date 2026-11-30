@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "t3code-theme",
+  "name": "T3 Code",
+  "version": "1.0.0",
+  "description": "T3 Code's stock look for Orca: pure-black dark and zinc light app themes, Pierre code colors, and matching terminal palettes.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      { "id": "t3code-dark", "title": "T3 Code Dark", "path": "themes/dark.json" },
+      { "id": "t3code-light", "title": "T3 Code Light", "path": "themes/light.json" }
+    ],
+    "terminalThemes": [
+      { "id": "t3code-terminal-dark", "title": "T3 Code Dark", "path": "terminal/dark.json" },
+      { "id": "t3code-terminal-light", "title": "T3 Code Light", "path": "terminal/light.json" }
+    ]
+  }
+}
